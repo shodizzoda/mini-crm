@@ -12,6 +12,6 @@ class Client extends Model
         'email',
     ];
 
-    public function contacts(){return $this->hasMany(Contacts::class);}
+    public function contacts(){return $this->hasMany(Contact::class);}
     public function orders(){return $this->hasMany(Order::class);}
 }

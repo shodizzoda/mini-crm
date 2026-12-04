@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class Contacts extends Model
+class Contact extends Model
 {
     protected $fillable = [
         'client_id',
@@ -15,5 +15,5 @@ class Contacts extends Model
     ];
 
     public function client(){return $this->belongsTo(Client::class);}
-    
+
 }
