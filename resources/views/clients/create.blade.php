@@ -59,13 +59,14 @@
 
                     <div>
                         <label for="phone" class="mb-2 block text-sm font-semibold text-slate-700">
-                            Телефон
+                            Телефон <span class="text-rose-500">*</span>
                         </label>
                         <input
                             id="phone"
                             name="phone"
                             type="tel"
                             value="{{ old('phone') }}"
+                            required
                             autocomplete="tel"
                             placeholder="+992 900 00 00 00"
                             class="block w-full rounded-xl border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 transition focus:border-indigo-500 focus:ring-indigo-500 @error('phone') border-rose-400 focus:border-rose-500 focus:ring-rose-500 @enderror"
