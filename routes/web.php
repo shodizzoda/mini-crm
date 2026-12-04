@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ClientController;
 use App\Http\Controllers\MainController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -14,9 +15,7 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-    Route::get('admin-test')->middleware('role:admin')->name('admin-test');
-    Route::get('manager-test')->middleware('role:admin,manager')->name('manager-test');
-    Route::get('employee-test')->middleware('role:admin,manager,employee')->name('employee-test');
+    Route::resource('clients', ClientController::class)->middleware('role:admin,manager');
 
 });
 
