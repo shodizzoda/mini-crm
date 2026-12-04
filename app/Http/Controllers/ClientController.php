@@ -30,10 +30,11 @@ class ClientController extends Controller
      */
     public function store(ClientStoreRequest $request)
     {
+        $data = $request->validated();
         Client::create([
-            'name' => $request->name,
-            'phone' => $request->phone,
-            'email' => $request->email,
+            'name' => $data->name,
+            'phone' => $data->phone,
+            'email' => $data->email,
         ]);
 
         return redirect()->route('clients.index')->with('success', 'Клиент успешно создан');

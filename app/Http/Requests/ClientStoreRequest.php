@@ -23,9 +23,10 @@ class ClientStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => 'required|string|min:3',
-            'phone' => 'required|min:0',
-            'email' => 'nullable|unique:clients,email',
+            'name' => 'required|string|min:3|max:255',
+            'phone' => 'required|max:20',
+            'email' => 'email|nullable|unique:clients,email',
+            
         ];
     }
 }

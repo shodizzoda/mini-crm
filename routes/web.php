@@ -15,7 +15,7 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-    Route::resource('clients', ClientController::class)->middleware('role:admin,manager');
+    Route::resource('clients', ClientController::class)->middleware('role:admin,manager')->except(['show', 'edit', 'update', 'destroy']);
 
 });
 
