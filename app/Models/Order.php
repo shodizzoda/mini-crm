@@ -10,7 +10,6 @@ class Order extends Model
         'client_id',
         'assigned_user_id',
         'title',
-        'status',
     ];
 
     public function client(){return $this->belongsTo(Client::class);}

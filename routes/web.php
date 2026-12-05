@@ -23,6 +23,8 @@ Route::middleware('auth')->group(function () {
 
         Route::resource('clients', ClientController::class)->except(['show']);
         Route::resource('contacts', ContactController::class)->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
+        Route::get('orders/create', [OrderController::class, 'create'])->name('orders.create');
+        Route::post('orders', [OrderController::class, 'store'])->name('orders.store');
     });
 
 
