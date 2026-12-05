@@ -26,7 +26,7 @@ class ContactStoreRequest extends FormRequest
             'client_id' => 'required|exists:clients,id',
             'name' => 'required|string|min:3|max:255',
             'phone' => 'required|string|min:5|max:255',
-            'email' => 'nullable|email|max:255|unique:contacts,email',
+            'email' => 'nullable|email|max:255',
             'position' => 'nullable|string|min:3|max:255',
         ];
     }

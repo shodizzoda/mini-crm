@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ContactStoreRequest;
+use App\Http\Requests\ContactUpdateRequest;
 use App\Models\Client;
 use App\Models\Contact;
 use Illuminate\Http\Request;
@@ -55,17 +56,27 @@ class ContactController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Contact $contact)
     {
-        //
+        $clients = Client::all();
+        return view('contacts.edit', compact('contact', 'clients'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(ContactUpdateRequest $request, Contact $contact)
     {
-        //
+        $data = $request->validated();
+        $contact->update([
+            'client_id' => $data['client_id'],
+            'name' => $data['name'],
+            'phone' => $data['phone'],
+            'email' => $data['email'],
+            'position' => $data['position'],
+        ]);
+
+        return redirect()->route('contacts.index')->with('success', 'Контакт успешно изменен!');
     }
 
     /**

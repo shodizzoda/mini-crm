@@ -19,7 +19,7 @@ Route::middleware('auth')->group(function () {
     Route::middleware('role:admin,manager')->group(function () {
 
         Route::resource('clients', ClientController::class)->except(['show']);
-        Route::resource('contacts', ContactController::class)->only(['index', 'create', 'store']);
+        Route::resource('contacts', ContactController::class)->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
     });
 });
 
