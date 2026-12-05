@@ -45,17 +45,7 @@ class ContactController extends Controller
         return redirect()->route('contacts.index')->with('success', 'Контакт успешно создан!');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
+   
     public function edit(Contact $contact)
     {
         $clients = Client::all();

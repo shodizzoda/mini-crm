@@ -23,6 +23,7 @@
     @php($clientsCreateExists = \Illuminate\Support\Facades\Route::has('clients.create'))
     @php($contactsIndexExists = \Illuminate\Support\Facades\Route::has('contacts.index'))
     @php($contactsCreateExists = \Illuminate\Support\Facades\Route::has('contacts.create'))
+    @php($ordersIndexExists = \Illuminate\Support\Facades\Route::has('orders.index'))
 
     <div class="space-y-7">
         <!-- Welcome panel -->
@@ -164,12 +165,11 @@
                         </svg>
                     </div>
                 </a>
-
-
-                <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <a href="{{ $ordersIndexExists ? route('orders.index') : '#' }}"
+                    class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md">
                     <div class="flex items-start justify-between">
                         <div
-                            class="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-50 text-violet-700">
+                            class="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
                             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                 stroke-width="1.7" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round"
@@ -177,14 +177,25 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M14 4v4h4M9 12h6M9 16h6" />
                             </svg>
                         </div>
-                        <span
-                            class="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-500">Следующий
-                            этап</span>
+                        @if ($ordersIndexExists)
+                            <span
+                                class="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">Доступно</span>
+                        @else
+                            <span
+                                class="rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-700">В
+                                разработке</span>
+                        @endif
                     </div>
-                    <h4 class="mt-4 font-bold text-slate-900">Заказы</h4>
+                    <h4 class="mt-4 font-bold text-slate-900 group-hover:text-indigo-700">Заказы</h4>
                     <p class="mt-1 text-sm leading-5 text-slate-500">Задачи, статусы и ответственные сотрудники.</p>
-                    <div class="mt-5 text-sm font-semibold text-slate-400">Скоро появится</div>
-                </div>
+                    <div class="mt-5 flex items-center gap-2 text-sm font-semibold text-indigo-600">
+                        Перейти к разделу
+                        <svg class="h-4 w-4 transition group-hover:translate-x-1" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+                        </svg>
+                    </div>
+                </a>
             </div>
         </section>
 

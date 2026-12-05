@@ -151,7 +151,7 @@
 
                                             {{-- Удалить --}}
                                             <form method="POST" action="{{ route('contacts.destroy', $contact) }}"
-                                                onsubmit="return confirm('Удалить контакта «{{ $contact->name }}»?');"
+                                                onsubmit="return confirm('Удалить контакт «{{ $contact->name }}»?');"
                                                 class="inline">
                                                 @csrf
                                                 @method('DELETE')
@@ -167,9 +167,6 @@
                                             </form>
                                         </div>
                                     </td>
-
-                </div>
-                </td>
                 </tr>
             @endforeach
             </tbody>
