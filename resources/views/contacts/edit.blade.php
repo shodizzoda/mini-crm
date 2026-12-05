@@ -48,12 +48,15 @@
 
                     <select name="client_id" id="client_id" required
                         class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100">
-                        <option value="">{{ $contact->client->name }}</option>
+                        <option value="{{ $contact->client->id }}">{{ $contact->client->name }}
+                        </option>
 
                         @foreach ($clients as $client)
-                            <option value="{{ $client->id }}" @selected(old('client_id') == $client->id)>
-                                {{ $client->name }}
-                            </option>
+                            @if ($client->id !== $contact->client_id)
+                                <option value="{{ $client->id }}" @selected(old('client_id', $contact->client_id) == $client->id)>
+                                    {{ $client->name }}
+                                </option>
+                            @endif
                         @endforeach
                     </select>
 
@@ -78,8 +81,8 @@
                         Имя контакта <span class="text-red-500">*</span>
                     </label>
 
-                    <input type="text" name="name" id="name" value="{{ old('name', $contact->name) }}" required
-                        placeholder="Например, Иван Иванов"
+                    <input type="text" name="name" id="name" value="{{ old('name', $contact->name) }}"
+                        required placeholder="Например, Иван Иванов"
                         class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100">
 
                     @error('name')
@@ -93,8 +96,8 @@
                         Должность
                     </label>
 
-                    <input type="text" name="position" id="position" value="{{ old('position', $contact->position) }}"
-                        placeholder="Например, Менеджер по продажам"
+                    <input type="text" name="position" id="position"
+                        value="{{ old('position', $contact->position) }}" placeholder="Например, Менеджер по продажам"
                         class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100">
 
                     @error('position')
@@ -108,8 +111,8 @@
                         Телефон <span class="text-red-500">*</span>
                     </label>
 
-                    <input type="text" name="phone" id="phone" value="{{ old('phone', $contact->phone) }}" required
-                        placeholder="+992 900 00 00 00"
+                    <input type="text" name="phone" id="phone" value="{{ old('phone', $contact->phone) }}"
+                        required placeholder="+992 900 00 00 00"
                         class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100">
 
                     @error('phone')
