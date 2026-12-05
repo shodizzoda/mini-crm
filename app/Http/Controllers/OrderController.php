@@ -36,7 +36,7 @@ class OrderController extends Controller
         return view('orders.create', compact('clients', 'employees'));
     }
 
-    public function store(OrderStoreRequest $request, Order $order)
+    public function store(OrderStoreRequest $request)
     {
         $data = $request->validated();
 

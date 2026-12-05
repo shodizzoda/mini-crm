@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class OrderStoreRequest extends FormRequest
 {
@@ -23,9 +24,9 @@ class OrderStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'client_id' => 'required',
-            'assigned_user_id' => 'nullable',
+            'client_id' => 'required|exists:clients,id',
             'title' => 'required|string|min:5|max:255',
+            'assigned_user_id' => ['nullable', Rule::exists('users', 'id')->where('role', 'employee')],
         ];
     }
 }
