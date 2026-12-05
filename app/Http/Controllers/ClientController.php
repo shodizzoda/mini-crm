@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\ClientStoreRequest;
 use App\Http\Requests\ClientUpdateRequest;
 use App\Models\Client;
-use Illuminate\Http\Request;
+
 
 class ClientController extends Controller
 {
@@ -75,8 +75,14 @@ class ClientController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Client $client)
     {
-        //
+        if($client->orders()->exists() || $client->contacts()->exists()){
+            return redirect()->route('clients.index')->with('error', 'Клиента имеющего заказа или контакта удалять запрещено!');
+        }
+
+        $client->delete();
+        return redirect()->route('clients.index')->with('success', 'Клиент успешно удален!');
+        
     }
 }

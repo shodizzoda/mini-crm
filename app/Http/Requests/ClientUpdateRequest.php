@@ -27,11 +27,11 @@ class ClientUpdateRequest extends FormRequest
             'name' => 'required|string|min:3|max:255',
             'phone' => 'required|max:20|string',
             'email' => [
-                'required',
+                'nullable',
                 'string',
                 'email',
                 'max:255',
-                // Игнорируем ID обновляемого пользователя
+                // Игнорируем ID обновляемого клиента
                 Rule::unique('clients', 'email')->ignore($this->client),
             ],
         ];
