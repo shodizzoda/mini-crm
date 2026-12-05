@@ -24,8 +24,8 @@ class ClientStoreRequest extends FormRequest
     {
         return [
             'name' => 'required|string|min:3|max:255',
-            'phone' => 'required|max:20',
-            'email' => 'email|nullable|unique:clients,email',
+            'phone' => 'required|max:20|string',
+            'email' => 'email|nullable|unique:clients,email|string|max:255',
             
         ];
     }

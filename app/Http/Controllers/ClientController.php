@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ClientStoreRequest;
+use App\Http\Requests\ClientUpdateRequest;
 use App\Models\Client;
 use Illuminate\Http\Request;
 
@@ -51,17 +52,24 @@ class ClientController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Client $client)
     {
-        //
+        return view('clients.edit', compact('client'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(ClientUpdateRequest $request, Client $client)
     {
-        //
+        $data = $request->validated();
+        $client->update([
+            'name' => $data['name'],
+            'phone' => $data['phone'],
+            'email' => $data['email'],
+        ]);
+
+        return redirect()->route('clients.index')->with('success', 'Клиент успешно редактирован!');
     }
 
     /**
