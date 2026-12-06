@@ -5,6 +5,7 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\MainController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [MainController::class, 'index'])->name('index');
@@ -30,6 +31,10 @@ Route::middleware('auth')->group(function () {
         Route::put('orders/{order}', [OrderController::class, 'update'])->name('orders.update');
         Route::delete('orders/{order}', [OrderController::class, 'destroy'])->name('orders.destroy');
 
+    });
+
+    Route::middleware('role:admin')->group(function(){
+        Route::get('users', [UserController::class, 'index'])->name('users.index');
     });
 
 

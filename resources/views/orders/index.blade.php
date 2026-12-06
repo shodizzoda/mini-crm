@@ -160,7 +160,7 @@
 
                                                 {{-- Удалить --}}
                                                 <form method="POST" action="{{ route('orders.destroy', $order) }}"
-                                                    onsubmit="return confirm('Удалить клиента «{{ $order->title }}»?');"
+                                                    onsubmit="return confirm('Удалить заказ «{{ $order->title }}»?');"
                                                     class="inline">
                                                     @csrf
                                                     @method('DELETE')
