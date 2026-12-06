@@ -63,6 +63,12 @@ class OrderController extends Controller
         return redirect()->route('orders.index')->with('success', 'Заказ успешно редактирован!');
     }
 
+    public function destroy(Order $order)
+    {
+        $order->delete();
+        return redirect()->route('orders.index')->with('success', 'Заказ удалён');
+    }
+
     public function updateOrderStatus(OrderUpdateStatusRequest $request, Order $order)
     {
 
