@@ -25,6 +25,8 @@ Route::middleware('auth')->group(function () {
         Route::resource('contacts', ContactController::class)->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
         Route::get('orders/create', [OrderController::class, 'create'])->name('orders.create');
         Route::post('orders', [OrderController::class, 'store'])->name('orders.store');
+        Route::get('orders/{order}/edit', [OrderController::class, 'edit'])->name('orders.edit');
+        Route::put('orders/{order}', [OrderController::class, 'update'])->name('orders.update');
     });
 
 

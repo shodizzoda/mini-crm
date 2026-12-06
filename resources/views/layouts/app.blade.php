@@ -67,6 +67,7 @@
                         <div class="hidden text-right sm:block">
                             <p class="text-sm font-semibold text-slate-800">{{ Auth::user()->name }}</p>
                             <p class="text-xs text-slate-500">{{ Auth::user()->email }}</p>
+                            <p class="text-xs text-slate-500">{{ Auth::user()->role }}</p>
                         </div>
                         <div class="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-100 text-sm font-bold text-indigo-700 ring-4 ring-indigo-50">
                             {{ mb_strtoupper(mb_substr(Auth::user()->name, 0, 1)) }}
