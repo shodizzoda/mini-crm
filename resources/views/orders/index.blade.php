@@ -116,12 +116,29 @@
                                         {{ $order->user?->name ?? 'Не назначен' }}
                                     </td>
 
-                                    <td class="whitespace-nowrap px-6 py-4">
-                                        <span
-                                            class="inline-flex rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700">
-                                            {{ $order->status }}
-                                        </span>
+
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <form action="{{ route('orders.status.update', $order) }}" method="POST"
+                                            class="flex items-center gap-2">
+                                            @csrf
+                                            @method('PATCH')
+
+                                            <select name="status"
+                                                class="rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 text-sm">
+                                                @foreach (\App\Enums\OrderStatus::cases() as $status)
+                                                    <option value="{{ $status->value }}" @selected($order->status === $status)>
+                                                        {{ $status->label() }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+
+                                            <button type="submit"
+                                                class="px-3 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-md">
+                                                Изменить
+                                            </button>
+                                        </form>
                                     </td>
+
                                     @if (Auth::user()->role !== 'employee')
                                         <td class="whitespace-nowrap px-5 py-4">
                                             <div class="flex items-center justify-end gap-2">

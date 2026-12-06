@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\OrderStoreRequest;
 use App\Http\Requests\OrderUpdateRequest;
+use App\Http\Requests\OrderUpdateStatusRequest;
 use App\Models\Client;
 use App\Models\Order;
 use App\Models\User;
@@ -14,7 +15,7 @@ class OrderController extends Controller
 {
     public function index()
     {
-       /** @var User|null $user */
+        /** @var User|null $user */
 
         $user = Auth::user();
         $query = Order::query();
@@ -26,7 +27,6 @@ class OrderController extends Controller
         $orders = $query->with(['client', 'user'])->latest()->paginate(10);
 
         return view('orders.index', compact('orders'));
-
     }
 
     public function create()
@@ -63,7 +63,22 @@ class OrderController extends Controller
         return redirect()->route('orders.index')->with('success', 'Заказ успешно редактирован!');
     }
 
-    
+    public function updateOrderStatus(OrderUpdateStatusRequest $request, Order $order)
+    {
+
+        $user = Auth::user();
+        abort_if(
+            $user->role === 'employee' && $order->assigned_user_id !== $user->id,
+            403,
+            'Вы можете менять статус только своих заказов.'
+        );
+
+        $data = $request->validated();
+        $order->update([
+            'status' => $data['status']
+        ]);
+        return redirect()->route('orders.index')->with('success', 'Статус заказа изменен!');
+    }
 }
 
 

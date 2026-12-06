@@ -24,7 +24,7 @@ class OrderUpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'client_id' => 'exists:clients,id',
+            'client_id' => 'required|exists:clients,id',
             'title' => 'required|string|min:5|max:255',
             'assigned_user_id' => ['nullable', Rule::exists('users', 'id')->where('role', 'employee')],
         ];
