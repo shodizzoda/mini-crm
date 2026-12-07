@@ -1,9 +1,25 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
-            Пользователи
-        </h2>
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+                <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
+                    Пользователи
+                </h2>
+            </div>
+            @if (in_array(auth()->user()->role, ['admin'], true))
+                <a href="{{ route('users.create') }}"
+                    class="inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-indigo-700">
+
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14" />
+                    </svg>
+
+                    Создать пользователь
+                </a>
+            @endif
+        </div>
     </x-slot>
+    
 
     <section class="py-15">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
