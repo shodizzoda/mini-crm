@@ -23,12 +23,28 @@
 
     <section class="py-15">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-
             @if (session('success'))
-                <div class="mb-4 p-4 bg-green-100 text-green-800 rounded-md">
-                    {{ session('success') }}
+                <div class="flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"
+                    role="status">
+                    <svg class="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7" />
+                        <circle cx="12" cy="12" r="9" />
+                    </svg>
+                    <span>{{ session('success') }}</span>
+                </div>
+            @elseif (session('error'))
+                <div class="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
+                    role="alert">
+                    <svg class="mt-0.5 h-5 w-5 shrink-0 text-red-600" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v5m0 3.5h.01" />
+                        <circle cx="12" cy="12" r="9" />
+                    </svg>
+                    <span>{{ session('error') }}</span>
                 </div>
             @endif
+
 
             <div class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg overflow-hidden">
 
@@ -118,8 +134,8 @@
                                                     </a>
 
                                                     {{-- Удалить --}}
-                                                    {{-- <form method="POST" action="{{ route('orders.destroy', $order) }}"
-                                                        onsubmit="return confirm('Удалить заказ «{{ $order->title }}»?');"
+                                                    <form method="POST" action="{{ route('users.destroy', $user) }}"
+                                                        onsubmit="return confirm('Удалить заказ «{{ $user->name }}»?');"
                                                         class="inline">
                                                         @csrf
                                                         @method('DELETE')
@@ -132,7 +148,7 @@
                                                                     d="M6 7h12m-10 0 .5 13h7L16 7M9 7V4h6v3m-5 4v5m4-5v5" />
                                                             </svg>
                                                         </button>
-                                                    </form> --}}
+                                                    </form>
                                                 </div>
                                             </td>
                                         @endif
