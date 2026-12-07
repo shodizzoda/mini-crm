@@ -1,59 +1,228 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Mini CRM
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Небольшая CRM-система для управления клиентами, контактами, заказами и сотрудниками.
 
-## About Laravel
+Проект разработан на **Laravel 12** в рамках практического изучения backend-разработки. Основная цель — реализовать CRUD-операции, связи между моделями, поиск и фильтрацию данных, а также разграничение доступа пользователей по ролям.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Возможности
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Управление клиентами
+- Просмотр списка клиентов с пагинацией.
+- Создание, редактирование и удаление клиентов.
+- Работа со связанными контактами и заказами.
+- Защита от удаления клиентов, у которых есть контакты или заказы.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Управление контактами
+- Создание, просмотр, редактирование и удаление контактов.
+- Привязка контактов к клиентам.
+- Просмотр информации о связанном клиенте.
 
-## Learning Laravel
+### Управление заказами
+- Создание, просмотр, редактирование и удаление заказов.
+- Назначение ответственных сотрудников.
+- Изменение статусов заказов.
+- Поиск по названию заказа и имени клиента.
+- Фильтрация по статусу и ответственному сотруднику.
+- Совместное применение фильтров.
+- Пагинация с сохранением параметров поиска и фильтрации.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### Управление пользователями
+- Просмотр списка пользователей.
+- Создание, редактирование и удаление пользователей.
+- Назначение ролей.
+- Защита от удаления собственной учётной записи.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Роли и права доступа
 
-## Laravel Sponsors
+В системе предусмотрены три роли:
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+| Возможность | Admin | Manager | Employee |
+|---|:---:|:---:|:---:|
+| Управление пользователями | Да | Нет | Нет |
+| Управление клиентами | Да | Да | Нет |
+| Управление контактами | Да | Да | Нет |
+| Создание заказов | Да | Да | Нет |
+| Редактирование заказов | Да | Да | Нет |
+| Удаление заказов | Да | Да | Нет |
+| Просмотр всех заказов | Да | Да | Нет |
+| Просмотр назначенных заказов | Да | Да | Да |
+| Изменение статуса любого заказа | Да | Да | Нет |
+| Изменение статуса своего заказа | Да | Да | Да |
+| Назначение сотрудников | Да | Да | Нет |
 
-### Premium Partners
+Доступ к ресурсам и операциям контролируется на серверной стороне с помощью middleware и проверок прав доступа.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## Технологии
 
-## Contributing
+- PHP 8.2+
+- Laravel 12
+- MySQL
+- Laravel Blade
+- Tailwind CSS
+- Laravel Breeze
+- Eloquent ORM
+- Form Requests
+- PHP Enums
+- Vite
+- Git
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Установка и запуск
 
-## Code of Conduct
+### Требования
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Перед установкой убедитесь, что у вас установлены:
 
-## Security Vulnerabilities
+- PHP 8.2 или выше
+- Composer
+- MySQL
+- Node.js и npm
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 1. Клонирование проекта
 
-## License
+```bash
+git clone https://github.com/shodizzoda/mini-crm.git
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+cd mini-crm
+```
+
+### 2. Установка PHP-зависимостей
+
+```bash
+composer install
+```
+
+### 3. Настройка окружения
+
+Создайте файл `.env` на основе `.env.example`.
+
+Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Linux / macOS:
+
+```bash
+cp .env.example .env
+```
+
+Сгенерируйте ключ приложения:
+
+```bash
+php artisan key:generate
+```
+
+### 4. Настройка базы данных
+
+Создайте базу данных MySQL, например `mini_crm`.
+
+Откройте файл `.env` и настройте подключение:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=mini_crm
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Укажите свои данные подключения к MySQL.
+
+### 5. Запуск миграций и сидеров
+
+```bash
+php artisan migrate --seed
+```
+
+Эта команда создаст таблицы и заполнит базу демонстрационными данными.
+
+Если миграции уже выполнены, а нужно только добавить демонстрационные данные:
+
+```bash
+php artisan db:seed
+```
+
+### 6. Установка frontend-зависимостей
+
+```bash
+npm install
+
+npm run build
+```
+
+### 7. Запуск приложения
+
+```bash
+php artisan serve
+```
+
+После запуска приложение будет доступно по адресу:
+
+http://127.0.0.1:8000
+
+Для разработки frontend можно дополнительно запустить:
+
+```bash
+npm run dev
+```
+
+## Демонстрационные аккаунты
+
+После выполнения сидеров доступны следующие учётные записи:
+
+| Роль | Email | Пароль |
+|---|---|---|
+| Admin | admin@example.com | DemoPass123! |
+| Manager | manager@example.com | DemoPass123! |
+| Employee | employee1@example.com | DemoPass123! |
+| Employee | employee2@example.com | DemoPass123! |
+| Employee | employee3@example.com | DemoPass123! |
+
+Все демонстрационные аккаунты используют один тестовый пароль.
+
+**Важно:** эти учётные записи предназначены только для локального демонстрационного запуска. Не используй такие пароли в production.
+
+## Демонстрационные данные
+
+Сидеры создают:
+
+- 1 администратора.
+- 1 менеджера.
+- 3 сотрудников.
+- 5 клиентов.
+- 10 контактов.
+- 10 заказов с различными статусами и ответственными сотрудниками.
+
+Для заполнения базы используются:
+
+- `AdminSeeder`
+- `ManagerSeeder`
+- `EmployeeSeeder`
+- `ClientSeeder`
+- `ContactSeeder`
+- `OrderSeeder`
+
+Все сидеры запускаются через `DatabaseSeeder`.
+
+Повторный запуск сидеров не должен создавать дубликаты предусмотренных демонстрационных записей.
+
+## Проверка проекта
+
+Вручную проверены основные сценарии работы приложения:
+
+- Доступ гостя.
+- Права Admin, Manager и Employee.
+- Ограничение доступа сотрудников к чужим заказам.
+- Изменение статусов заказов.
+- Поиск и фильтрация заказов.
+- Удаление пользователей с сохранением связанных заказов.
+- Ограничения удаления клиентов с контактами или заказами.
+- Сохранение связанных данных при удалении контактов.
+
+## Автор
+
+**Разработчик:** [shodizzoda](https://github.com/shodizzoda)
+
+Проект создан в рамках самостоятельного изучения PHP и Laravel.
