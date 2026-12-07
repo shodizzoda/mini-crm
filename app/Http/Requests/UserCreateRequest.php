@@ -25,8 +25,8 @@ class UserCreateRequest extends FormRequest
     {
         return [
             'name' => 'string|required',
-            'email' => 'email|unique:users,email',
-            'password' => 'string|confirmed|min:8',
+            'email' => 'required|email|unique:users,email',
+            'password' => 'required|string|confirmed|min:8',
             'role' => ['required', Rule::in(['admin', 'manager', 'employee'])],
         ];
     }
