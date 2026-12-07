@@ -23,7 +23,7 @@ class UserController extends Controller
     }
 
     public function store(UserCreateRequest $request)
-    {   
+    {
         $data = $request->validated();
         User::create([
             'name' => $data['name'],
@@ -44,9 +44,9 @@ class UserController extends Controller
 
         $data = $request->validated();
 
-        // if($user->role == 'admin' && Auth::user()->id === $user->id){
-        //     $user->role = $user->getOriginal('role') ?? $user->role;
-        // }
+        if (Auth::id() === $user->id) {
+            unset($data['role']);
+        }
 
         $user->update([
             'name' => $data['name'],
@@ -55,7 +55,6 @@ class UserController extends Controller
             'role' => $data['role'] ?? $user->getOriginal('role'),
         ]);
 
-        return redirect()->route('users.index')->with('Пользователь редактирован!');
-
+        return redirect()->route('users.index')->with('success', 'Пользователь редактирован!');
     }
 }

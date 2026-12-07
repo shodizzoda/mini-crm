@@ -23,11 +23,16 @@ class UserUpdateRequest extends FormRequest
      */
     public function rules(): array
     {
+        $user = $this->route('user');
+        $isEditingSelf = $this->user()->is($user);
+
         return [
             'name' => 'string|required',
-            'email' => ['required','email', Rule::unique('users','email')->ignore($this->user)],
+            'email' => ['required', 'email', Rule::unique('users', 'email')->ignore($user)],
             'password' => 'nullable|string|confirmed|min:8',
-            'role' => [Rule::in(['admin', 'manager', 'employee'])],
+            'role' => $isEditingSelf
+                ? ['prohibited']
+                : ['required', Rule::in(['admin', 'manager', 'employee'])],
         ];
     }
 }
