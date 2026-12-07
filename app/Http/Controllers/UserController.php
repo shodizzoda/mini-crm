@@ -63,9 +63,10 @@ class UserController extends Controller
         if (Auth::id() === $user->id) {
             return redirect()->route('users.index')->with('error', 'Нельзя удалить самого себя');
         }
-        if ($user->role === 'admin' && User::where('role', 'admin')->count() <= 2) {
-            return redirect()->route('users.index')->with('error', 'Нельзя удалить последнего администратора.');
-        }
+        
+        // if ($user->role === 'admin' && User::where('role', 'admin')->count() <= 2) {
+        // //     return redirect()->route('users.index')->with('error', 'Нельзя удалить последнего администратора.');
+        // // }
 
         $user->delete();
         return redirect()->route('users.index')->with('success', 'Пользователь удалён');

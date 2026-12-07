@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\OrderStoreRequest;
 use App\Http\Requests\OrderUpdateRequest;
 use App\Http\Requests\OrderUpdateStatusRequest;
+use App\Http\Requests\SearchFilterRequest;
 use App\Models\Client;
 use App\Models\Order;
 use App\Models\User;
@@ -13,20 +14,63 @@ use Illuminate\Support\Facades\Auth;
 
 class OrderController extends Controller
 {
-    public function index()
+    public function index(SearchFilterRequest $request)
     {
-        /** @var User|null $user */
+        /** @var User $user */
+        $user = $request->user();
 
-        $user = Auth::user();
+        // Получаем только проверенные данные из запроса
+        $data = $request->validated();
+
+        $search = $data['search'] ?? null;
+        $status = $data['status'] ?? null;
+        $assignedUserId = $data['assigned_user_id'] ?? null;
+
+        // Создаём базовый запрос
         $query = Order::query();
 
+        // Employee видит только свои заказы
         if ($user->role === 'employee') {
             $query->where('assigned_user_id', $user->id);
         }
 
-        $orders = $query->with(['client', 'user'])->latest()->paginate(10);
+        // Поиск и фильтрация
+        $query
+            ->when($search !== null && $search !== '', function ($query) use ($search) {
+                $query->where(function ($searchQuery) use ($search) {
+                    $searchQuery
+                        ->where('title', 'like', "%{$search}%")
+                        ->orWhereHas('client', function ($clientQuery) use ($search) {
+                            $clientQuery->where('name', 'like', "%{$search}%");
+                        });
+                });
+            })
+            ->when($status !== null && $status !== '', function ($query) use ($status) {
+                $query->where('status', $status);
+            })
+            ->when(
+                $user->role !== 'employee' && $assignedUserId !== null && $assignedUserId !== '',
+                function ($query) use ($assignedUserId) {
+                    $query->where('assigned_user_id', $assignedUserId);
+                }
+            );
 
-        return view('orders.index', compact('orders'));
+        // Получаем заказы
+        $orders = $query
+            ->with(['client', 'user'])
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
+
+        // Список сотрудников для фильтра
+        $employees = $user->role === 'employee'
+            ? collect()
+            : User::query()
+            ->where('role', 'employee')
+            ->orderBy('name')
+            ->get(['id', 'name']);
+
+        return view('orders.index', compact('orders', 'employees'));
     }
 
     public function create()

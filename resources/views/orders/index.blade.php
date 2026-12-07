@@ -49,6 +49,79 @@
     <section class="py-8">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
+            {{-- Поиск и фильтрация --}}
+            <div class="mb-6 rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+                <form action="{{ route('orders.index') }}" method="GET">
+
+                    <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+
+                        {{-- Поиск --}}
+                        <div class="lg:col-span-2">
+                            <label for="search" class="mb-1.5 block text-sm font-medium text-gray-700">
+                                Поиск заказа
+                            </label>
+
+                            <input type="search" name="search" id="search" value="{{ request('search') }}"
+                                placeholder="Название заказа или имя клиента..."
+                                class="w-full rounded-lg border-gray-300 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                        </div>
+
+                        {{-- Статус --}}
+                        <div>
+                            <label for="status" class="mb-1.5 block text-sm font-medium text-gray-700">
+                                Статус
+                            </label>
+
+                            <select name="status" id="status"
+                                class="w-full rounded-lg border-gray-300 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                                <option value="">Все статусы</option>
+
+                                @foreach (\App\Enums\OrderStatus::cases() as $status)
+                                    <option value="{{ $status->value }}" @selected(request('status') === $status->value)>
+                                        {{ $status->label() }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        {{-- Ответственный сотрудник --}}
+                        @if (auth()->user()->role !== 'employee')
+                            <div>
+                                <label for="assigned_user_id" class="mb-1.5 block text-sm font-medium text-gray-700">
+                                    Ответственный
+                                </label>
+
+                                <select name="assigned_user_id" id="assigned_user_id"
+                                    class="w-full rounded-lg border-gray-300 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                                    <option value="">Все сотрудники</option>
+
+                                    @foreach ($employees as $employee)
+                                        <option value="{{ $employee->id }}" @selected((string) request('assigned_user_id') === (string) $employee->id)>
+                                            {{ $employee->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        @endif
+
+                    </div>
+
+                    {{-- Кнопки --}}
+                    <div class="mt-5 flex flex-wrap justify-end gap-3">
+                        <a href="{{ route('orders.index') }}"
+                            class="inline-flex items-center justify-center rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50">
+                            Сбросить
+                        </a>
+
+                        <button type="submit"
+                            class="inline-flex items-center justify-center rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-indigo-700">
+                            Найти
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+
             <div class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
 
                 <div class="overflow-x-auto">

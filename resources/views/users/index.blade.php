@@ -135,7 +135,7 @@
 
                                                     {{-- Удалить --}}
                                                     <form method="POST" action="{{ route('users.destroy', $user) }}"
-                                                        onsubmit="return confirm('Удалить заказ «{{ $user->name }}»?');"
+                                                        onsubmit="return confirm('Удалить пользователя «{{ $user->name }}»?');"
                                                         class="inline">
                                                         @csrf
                                                         @method('DELETE')
